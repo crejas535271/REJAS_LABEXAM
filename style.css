@@ -1,0 +1,94 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #e0e5ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Main container */
+.app {
+    width: 400px;
+    padding: 30px;
+    border-radius: 20px;
+    background: #e0e5ec;
+    box-shadow: 10px 10px 20px #babecc,
+                -10px -10px 20px #ffffff;
+    text-align: center;
+}
+
+/* Header */
+h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.tagline {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+.form input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #e0e5ec;
+    box-shadow: inset 5px 5px 10px #babecc,
+                inset -5px -5px 10px #ffffff;
+}
+
+/* Buttons */
+.actions {
+    margin: 15px 0;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 10px;
+    background: #e0e5ec;
+    box-shadow: 5px 5px 10px #babecc,
+                -5px -5px 10px #ffffff;
+    cursor: pointer;
+}
+
+button:active {
+    box-shadow: inset 5px 5px 10px #babecc,
+                inset -5px -5px 10px #ffffff;
+}
+
+/* Output */
+.display {
+    margin-top: 20px;
+}
+
+.panel {
+    margin-bottom: 15px;
+}
+
+.panel h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.panel p {
+    min-height: 40px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #e0e5ec;
+    box-shadow: inset 5px 5px 10px #babecc,
+                inset -5px -5px 10px #ffffff;
+}

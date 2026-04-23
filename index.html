@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Identity Cipher Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <h1>Identity Cipher</h1>
+    <p class="tagline">Encrypt your student details easily</p>
+
+    <div class="form"> <h6>Enter Your Full Name:</h6>
+        <input type="text" id="name" placeholder="Full Name"> <h6>Enter Your Year Level: </h6>
+        <input type="text" id="year" placeholder="Year Level"><h6>Enter Your Course:</h6>
+        <input type="text" id="course" placeholder="Course"><h6>Enter Shift Key (1-25)</h6>
+        <input type="number" id="shift" placeholder="Shift Key (1-25)" value="3">
+    </div>
+
+    <div class="actions">
+        <button onclick="runCipher('encrypt')">Encrypt</button>
+        <button onclick="runCipher('decrypt')">Decrypt</button>
+    </div>
+
+    <div class="display">   
+        <div class="panel">
+            <h3>Combined Input</h3>
+            <p id="inputText"></p>
+        </div>
+
+        <div class="panel">
+            <h3>Output</h3>
+            <p id="outputText"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+function caesarCipher(text, shift, mode) {
+    let result = "";
+
+    for (let i = 0; i < text.length; i++) {
+        let char = text[i];
+
+        if (char.match(/[a-z]/i)) {
+            let code = text.charCodeAt(i);
+            let base = (code >= 65 && code <= 90) ? 65 : 97;
+            let x = code - base;
+
+            let newChar = (mode === "encrypt")
+                ? (x + shift) % 26
+                : (x - shift + 26) % 26;
+
+            result += String.fromCharCode(newChar + base);
+        } else {
+            result += char;
+        }
+    }
+
+    return result;
+}
+
+function runCipher(mode) {
+    let name = document.getElementById("name").value.toUpperCase();
+    let year = document.getElementById("year").value;
+    let course = document.getElementById("course").value.toUpperCase();
+    let shift = parseInt(document.getElementById("shift").value);
+
+    let combined = `${name} | ${year} | ${course}`;
+    document.getElementById("inputText").innerText = combined;
+
+    let result = caesarCipher(combined, shift, mode);
+    document.getElementById("outputText").innerText = result;
+}
+</script>
+
+</body>
+</html>
